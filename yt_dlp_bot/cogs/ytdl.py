@@ -64,7 +64,9 @@ class YtDl(commands.Cog):
     async def streamlink_download(self, ctx: commands.Context, url: str):
         channel_id = ctx.channel.id
         guild_id = ctx.guild.id
-        response_message = await self.download_service.initiate_download(url, guild_id, channel_id, streamlink=True)
+        # notify=False: this command replies directly to the user, so the
+        # download manager shouldn't post a duplicate "download started" message
+        response_message = await self.download_service.initiate_download(url, guild_id, channel_id, streamlink=True, notify=False)
         await ctx.send(f"{response_message} <{url}>")
     
     @commands.is_owner()

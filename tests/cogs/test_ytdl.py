@@ -78,7 +78,7 @@ async def test_streamlink_download_command(ytdl_cog, mock_ctx, mock_download_ser
     url = "https://example.com/stream"
     mock_download_service.initiate_download.return_value = "Streamlink download initiated."
     await ytdl_cog.streamlink_download.callback(ytdl_cog, mock_ctx, url)
-    mock_download_service.initiate_download.assert_called_once_with(url, mock_ctx.guild.id, mock_ctx.channel.id, streamlink=True)
+    mock_download_service.initiate_download.assert_called_once_with(url, mock_ctx.guild.id, mock_ctx.channel.id, streamlink=True, notify=False)
     mock_ctx.send.assert_called_once_with(f"Streamlink download initiated. <{url}>")
 
 @pytest.mark.asyncio
